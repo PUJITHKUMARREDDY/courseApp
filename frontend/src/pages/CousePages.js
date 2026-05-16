@@ -2,34 +2,20 @@ import React, { useState, useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 import "../coursepage.css";
 
-function CoursePage() {
-  const { slug } = useParams();
-
-  const [course, setCourse] = useState(null);
-  const [openSection, setOpenSection] = useState(null);
-  const [currentVideo, setCurrentVideo] = useState(0);
-  const [completed, setCompleted] = useState([]);
-  const [bookmarks, setBookmarks] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [videoError, setVideoError] = useState(false);
-
-  const videoRef = useRef(null);
-
-  /* 🔥 DATA WITH CONTENT */
-  const allCourses = {
-    python: {
-      title: "Python Basics",
-      sections: [
-        {
-          id: "intro",
-          title: "Introduction",
-          videos: [
-            {
-              id: 1,
-              title: "What is Python",
-              duration: "120s",
-              url: "/videos/python1.mp4",
-              content: `
+const allCourses = {
+  python: {
+    title: "Python Basics",
+    sections: [
+      {
+        id: "intro",
+        title: "Introduction",
+        videos: [
+          {
+            id: 1,
+            title: "What is Python",
+            duration: "120s",
+            url: "/videos/python1.mp4",
+            content: `
 <h1>What is Python?</h1>
 <p>Python is a popular programming language created by Guido van Rossum.</p>
 
@@ -46,24 +32,37 @@ function CoursePage() {
 <li>Works on all platforms</li>
 <li>Fast development</li>
 </ul>
-              `
-            }
-          ]
-        }
-      ]
-    },
+            `
+          }
+        ]
+      }
+    ]
+  },
 
-    java: {
-      title: "Java Basics",
-      sections: [
-        {
-          id: "intro",
-          title: "Introduction",
-          videos: [] // empty case
-        }
-      ]
-    }
-  };
+  java: {
+    title: "Java Basics",
+    sections: [
+      {
+        id: "intro",
+        title: "Introduction",
+        videos: [] // empty case
+      }
+    ]
+  }
+};
+
+function CoursePage() {
+  const { slug } = useParams();
+
+  const [course, setCourse] = useState(null);
+  const [openSection, setOpenSection] = useState(null);
+  const [currentVideo, setCurrentVideo] = useState(0);
+  const [completed, setCompleted] = useState([]);
+  const [bookmarks, setBookmarks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [videoError, setVideoError] = useState(false);
+
+  const videoRef = useRef(null);
 
   /* 🔥 LOAD COURSE */
   useEffect(() => {
